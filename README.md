@@ -81,13 +81,28 @@ Grimmjow lists what held on NFP days for today's setup, in points at today's ADR
 
 ## Event clock and tally
 
-- **Event clock (pane):** today's running range from 18:00 (or its net move), against NFP days or normal days at the same time of day. It shows the median path with 25–75% and 10–90% bands, in half-hour steps at today's ADR20. A NOW status reads *Above*, *Inside* or *Below* the middle half.
+- **Event clock (pane):** today's running range from 18:00 (or its net move), against NFP days or normal days at the same time of day. It shows the median path with 25–75% and 10–90% bands, in half-hour steps sized to R × the day's multiplier (ADR20 with that off; see Rikugan blend). A NOW status reads *Above*, *Inside* or *Below* the middle half.
 - **Tally card:**
   - the last N NFP days' up and down closes and their average RTH gap;
   - where price sits in this week's and this month's range, by octant;
   - the next release.
 
   *The octant is a locator, not a tested signal.*
+
+## Rikugan blend (Dec 2026)
+
+![Desgarrón, Rikugan blend](images/Desgarron_blend_NFP_2020-03-06_mock.png)
+
+*Mock-up on a random high-range NFP day from the tested data (6 Mar 2020, as of 10:30).*
+
+The event clock is now sized by Rikugan's implied range: an NFP day's median session ran **1.16R** (95% CI 1.07–1.26, 2018–24; 1.28R in 2025–26), NQ + ES 1-minute. R = c × the prior VIX9D close ÷ 100 ÷ √252 × the 18:00 open (Rikugan's c: NQ 1.55, ES 1.12, RTY 1.72, YM 1.13). On 2025–26 event days, R × the day's multiplier missed the session range by 0.18–0.32 (mean absolute log error) against 0.23–0.43 for ADR20 × the event's median. It needs Day = Trading day (18:00); other anchors keep ADR20.
+
+- **Release bands:** completion bands, as Rikugan's: from the range's low up and its high down, at its p25 / p50 / p75 / p90 on NFP days. Window 08:30–08:59: 0.30 / 0.42 / 0.57 / 0.77R (a normal 08:30 half hour is a third of that); then the range since 08:30 to 17:00: 0.79 / 1.05 / 1.34 / 1.58R. In 2025–26, 80 / 51 / 11 / 6% of NFP days went beyond the window bands and 71 / 57 / 37 / 20% beyond the post-release ones (targets 75 / 50 / 25 / 10).
+- **Release tag:** the session's nearer side at 08:29 and the odds a random walk gives it of going first, d_far ÷ (d_near + d_far). These beat a flat rate by 30% (Brier) on 2025–26 NFP days; release days showed no pull to the nearer side beyond that. No next-band odds: the NFP uplift failed in 2018–24 (+4.9 pt, p 0.058).
+- **◆ release bar:** its far end was already the post-release extreme by the end of the first minute on **23%** of NFP days in 2018–24 and 31% in 2025–26 (normal days 6% / 4%). The first minute did a median 26% of the move to 17:00.
+- **ZN rescale** (off by default): × exp(0.101 × (|move| ÷ 31.0 bp − 0.71)) five minutes after the release; weak on NFP (2025–26 error 0.368 → 0.352). ZN is only requested when it is on.
+
+Tested and left out: the headline miss does not size the day (−0.05 per σ, p 0.30); the move in the first 1–89 minutes does not predict the rest of the day. Full study and code: [hueco-mundo-research](https://github.com/unclehk2000/hueco-mundo-research).
 
 ## Settings
 
